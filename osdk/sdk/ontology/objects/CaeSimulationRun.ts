@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DilutionProcess } from './DilutionProcess.js';
 import type { RenderFrame } from './RenderFrame.js';
-import type { MeshTopology } from './MeshTopology.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +18,7 @@ import type {
 
 export namespace CaeSimulationRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'convergenceResidual'
     | 'createdAt'
@@ -26,18 +26,27 @@ export namespace CaeSimulationRun {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'meshCellCount'
-    | 'solverContract'
+    | 'isConverged'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'simulationCode'
+    | 'submittedAt'
+    | 'timeStepCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly meshTopologies: MeshTopology.ObjectSet;
-    readonly process: $SingleLinkAccessor<DilutionProcess>;
+    readonly dilutionProcess: $SingleLinkAccessor<DilutionProcess>;
     readonly renderFrames: RenderFrame.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +92,39 @@ export namespace CaeSimulationRun {
     /**
      *   property status: active
      *
-     *   display name: 'MeshCellCount'
+     *   display name: 'IsConverged'
      */
-    readonly meshCellCount: $PropType['integer'] | undefined;
+    readonly isConverged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SolverContract'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly solverContract: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulationCode'
+     */
+    readonly simulationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TimeStepCount'
+     */
+    readonly timeStepCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +167,7 @@ export interface CaeSimulationRun extends $ObjectTypeDefinition {
     strictProps: CaeSimulationRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CaeSimulationRun';
-    description: 'A single execution of the finite-volume CFD simulation via the nagare kernel.';
+    description: "A finite-volume CFD simulation run record dispatched through nagare's incompressible-NS + scalar-transport kernel for the mixing-tank scenario.";
     displayName: 'CAE Simulation Run';
     icon: {
       type: 'blueprint';
@@ -143,20 +176,25 @@ export interface CaeSimulationRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      meshTopologies: $ObjectMetadata.Link<MeshTopology, true>;
-      process: $ObjectMetadata.Link<DilutionProcess, false>;
+      dilutionProcess: $ObjectMetadata.Link<DilutionProcess, false>;
       renderFrames: $ObjectMetadata.Link<RenderFrame, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +240,39 @@ export interface CaeSimulationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeshCellCount'
+       *   display name: 'IsConverged'
        */
-      meshCellCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isConverged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SolverContract'
+       *   display name: 'OntologyVerificationState'
        */
-      solverContract: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulationCode'
+       */
+      simulationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TimeStepCount'
+       */
+      timeStepCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

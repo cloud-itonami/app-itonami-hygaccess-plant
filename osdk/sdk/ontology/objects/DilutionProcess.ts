@@ -19,15 +19,20 @@ import type {
 
 export namespace DilutionProcess {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'feedRateLitersPerHour'
     | 'governanceStatus'
-    | 'isAutomated'
-    | 'lastExecutedAt'
-    | 'targetConcentrationPpm'
+    | 'inletFlowRateLitersPerMinute'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runCode'
+    | 'solverContract'
+    | 'startedAt'
+    | 'targetConcentrationPercent'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,6 +43,12 @@ export namespace DilutionProcess {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,33 +76,57 @@ export namespace DilutionProcess {
     /**
      *   property status: active
      *
-     *   display name: 'FeedRateLitersPerHour'
-     */
-    readonly feedRateLitersPerHour: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'InletFlowRateLitersPerMinute'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
+    readonly inletFlowRateLitersPerMinute: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastExecutedAt'
+     *   display name: 'IsCompleted'
      */
-    readonly lastExecutedAt: $PropType['timestamp'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetConcentrationPpm'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetConcentrationPpm: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunCode'
+     */
+    readonly runCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SolverContract'
+     */
+    readonly solverContract: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConcentrationPercent'
+     */
+    readonly targetConcentrationPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +169,7 @@ export interface DilutionProcess extends $ObjectTypeDefinition {
     strictProps: DilutionProcess.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DilutionProcess';
-    description: 'A defined process step that dilutes concentrated sodium hypochlorite to target concentration.';
+    description: 'A dilution run record capturing the parameters and outcome of a sodium-hypochlorite mixing step dispatched through the kami-engine-cae-solver contract.';
     displayName: 'Dilution Process';
     icon: {
       type: 'blueprint';
@@ -143,10 +178,10 @@ export interface DilutionProcess extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       product: $ObjectMetadata.Link<HygieneAccessProduct, false>;
@@ -157,6 +192,12 @@ export interface DilutionProcess extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,33 +225,57 @@ export interface DilutionProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeedRateLitersPerHour'
-       */
-      feedRateLitersPerHour: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'InletFlowRateLitersPerMinute'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      inletFlowRateLitersPerMinute: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastExecutedAt'
+       *   display name: 'IsCompleted'
        */
-      lastExecutedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetConcentrationPpm'
+       *   display name: 'OntologyVerificationState'
        */
-      targetConcentrationPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunCode'
+       */
+      runCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SolverContract'
+       */
+      solverContract: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConcentrationPercent'
+       */
+      targetConcentrationPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace commissionMixingTank {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacityLiters: {
+      displayName: 'CapacityLiters';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     commissionedAt: {
       displayName: 'CommissionedAt';
       multiplicity: false;
@@ -50,20 +62,32 @@ export namespace commissionMixingTank {
     isOperational: {
       displayName: 'IsOperational';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    materialGrade: {
-      displayName: 'MaterialGrade';
+    meshElementCount: {
+      displayName: 'MeshElementCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tankCode: {
+      displayName: 'TankCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    tankVolumeLiters: {
-      displayName: 'TankVolumeLiters';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,13 @@ export namespace commissionMixingTank {
   };
 
   /**
-   * Mark a mixing tank as operational and record commissioning timestamp.
+   * Sets a mixing tank to operational status, records the commissioning timestamp, and links it to its mesh topology.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacityLiters: ActionParam.PrimitiveType<'double'>;
+
     readonly commissionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,11 +123,15 @@ export namespace commissionMixingTank {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational: ActionParam.PrimitiveType<'boolean'>;
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly materialGrade: ActionParam.PrimitiveType<'string'>;
+    readonly meshElementCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly tankVolumeLiters: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tankCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace commissionMixingTank {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a mixing tank as operational and record commissioning timestamp.
+     * Sets a mixing tank to operational status, records the commissioning timestamp, and links it to its mesh topology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: commissionMixingTank.Params,
@@ -124,28 +156,32 @@ export namespace commissionMixingTank {
 }
 
 /**
- * Mark a mixing tank as operational and record commissioning timestamp.
+ * Sets a mixing tank to operational status, records the commissioning timestamp, and links it to its mesh topology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} capacityLiters
  * @param {ActionParam.PrimitiveType<"timestamp">} [commissionedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isOperational
- * @param {ActionParam.PrimitiveType<"string">} materialGrade
- * @param {ActionParam.PrimitiveType<"double">} tankVolumeLiters
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
+ * @param {ActionParam.PrimitiveType<"integer">} meshElementCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} tankCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface commissionMixingTank extends ActionDefinition<commissionMixingTank.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'commissionMixingTank';
-    description: 'Mark a mixing tank as operational and record commissioning timestamp.';
+    description: 'Sets a mixing tank to operational status, records the commissioning timestamp, and links it to its mesh topology.';
     displayName: 'Commission Mixing Tank';
     modifiedEntities: {
       MixingTank: {

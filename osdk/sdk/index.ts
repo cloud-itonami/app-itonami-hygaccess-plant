@@ -13,9 +13,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CaeSimulationRun,
   DilutionProcess,
+  RepositoryAnchor,
   HygieneAccessProduct,
   MeshTopology,
   MixingTank,
+  SekaiShushuDomain,
   RenderFrame,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

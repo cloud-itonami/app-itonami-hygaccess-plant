@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DilutionProcess } from './DilutionProcess.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +19,47 @@ import type {
 
 export namespace HygieneAccessProduct {
   export type PropertyKeys =
-    | 'activeIngredientPpm'
+    | 'activeIngredient'
+    | 'canonicalTargetId'
+    | 'concentrationPercent'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCommercialized'
-    | 'launchedAt'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
     | 'productCode'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processes: DilutionProcess.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dilutionProcesses: DilutionProcess.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveIngredientPpm'
+     *   display name: 'ActiveIngredient'
      */
-    readonly activeIngredientPpm: $PropType['double'] | undefined;
+    readonly activeIngredient: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConcentrationPercent'
+     */
+    readonly concentrationPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +93,33 @@ export namespace HygieneAccessProduct {
     /**
      *   property status: active
      *
-     *   display name: 'IsCommercialized'
+     *   display name: 'IsRegistered'
      */
-    readonly isCommercialized: $PropType['boolean'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LaunchedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly launchedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProductCode'
      */
     readonly productCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +162,7 @@ export interface HygieneAccessProduct extends $ObjectTypeDefinition {
     strictProps: HygieneAccessProduct.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HygieneAccessProduct';
-    description: 'A water-purification-drops product variant in the hygiene-access portfolio.';
+    description: 'A registered hygiene/disinfectant active ingredient product (e.g. sodium hypochlorite, IPMP) intended for water-scarce or poor-sanitation-infrastructure markets.';
     displayName: 'Hygiene Access Product';
     icon: {
       type: 'blueprint';
@@ -139,13 +171,15 @@ export interface HygieneAccessProduct extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processes: $ObjectMetadata.Link<DilutionProcess, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dilutionProcesses: $ObjectMetadata.Link<DilutionProcess, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +188,21 @@ export interface HygieneAccessProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveIngredientPpm'
+       *   display name: 'ActiveIngredient'
        */
-      activeIngredientPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      activeIngredient: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConcentrationPercent'
+       */
+      concentrationPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +236,33 @@ export interface HygieneAccessProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCommercialized'
+       *   display name: 'IsRegistered'
        */
-      isCommercialized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LaunchedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      launchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProductCode'
        */
       productCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

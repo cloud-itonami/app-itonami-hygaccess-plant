@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-hygaccess-plant
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.hygaccessplant.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-hygaccess-plant")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 903)
+    (:md/sha256 "cf14b1a36e9db897ca9d90b9093f19f121900179084ffe60b3af05a3e2d711d5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 17196)
+    (:md/sha256 "b100eb03947c67f4d65cd72cf3e2bd2efa05128fb1d5d4e8b4c96f870a7487db"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 20900)
+    (:md/sha256 "c74e770014b6d60129ff4858e8038dfe142f352dba1bd292588f14a374cf1869"))
+
+)

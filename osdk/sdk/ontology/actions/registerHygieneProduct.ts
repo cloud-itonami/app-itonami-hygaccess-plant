@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerHygieneProduct {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeIngredientPpm: {
-      displayName: 'ActiveIngredientPpm';
+    activeIngredient: {
+      displayName: 'ActiveIngredient';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    concentrationPercent: {
+      displayName: 'ConcentrationPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -47,22 +59,34 @@ export namespace registerHygieneProduct {
       nullable: false;
       type: 'string';
     };
-    isCommercialized: {
-      displayName: 'IsCommercialized';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    launchedAt: {
-      displayName: 'LaunchedAt';
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     productCode: {
       displayName: 'ProductCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +104,14 @@ export namespace registerHygieneProduct {
   };
 
   /**
-   * Register a new water-purification-drops product variant in the portfolio.
+   * Registers a new hygiene/disinfectant active ingredient product into the ontology, setting isRegistered to true and recording the registration timestamp.
    */
   export interface Params {
-    readonly activeIngredientPpm: ActionParam.PrimitiveType<'double'>;
+    readonly activeIngredient: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly concentrationPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +123,15 @@ export namespace registerHygieneProduct {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCommercialized: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly launchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly productCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerHygieneProduct {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new water-purification-drops product variant in the portfolio.
+     * Registers a new hygiene/disinfectant active ingredient product into the ontology, setting isRegistered to true and recording the registration timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerHygieneProduct.Params,
@@ -124,28 +156,32 @@ export namespace registerHygieneProduct {
 }
 
 /**
- * Register a new water-purification-drops product variant in the portfolio.
+ * Registers a new hygiene/disinfectant active ingredient product into the ontology, setting isRegistered to true and recording the registration timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} activeIngredientPpm
+ * @param {ActionParam.PrimitiveType<"string">} activeIngredient
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} concentrationPercent
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCommercialized
- * @param {ActionParam.PrimitiveType<"timestamp">} [launchedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} productCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerHygieneProduct extends ActionDefinition<registerHygieneProduct.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerHygieneProduct';
-    description: 'Register a new water-purification-drops product variant in the portfolio.';
+    description: 'Registers a new hygiene/disinfectant active ingredient product into the ontology, setting isRegistered to true and recording the registration timestamp.';
     displayName: 'Register Hygiene Product';
     modifiedEntities: {
       HygieneAccessProduct: {
