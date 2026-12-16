@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hygaccess-plant")
   (:iri-base "https://itonami.cloud/ns/hygaccess-plant#")
-
-  (class :hygaccess-plant/MixingTank
-    (:extends [:kotoba/Resource])
-    (:implements [:hygaccess-plant/DomainGovernedArtifact])
-    (:primary-key :hygaccess-plant/entityId)
-    (:required [:hygaccess-plant/entityId :hygaccess-plant/tankVolumeLiters :hygaccess-plant/materialGrade :hygaccess-plant/isOperational :hygaccess-plant/commissionedAt])
-    (:invariant "tankVolumeLiters > 0.0 and tankVolumeLiters <= 50000.0")
-    (:meaning "Ensures mixing tank volume remains within safe operating bounds."))
-
-  (class :hygaccess-plant/DilutionProcess
-    (:extends [:kotoba/Resource])
-    (:implements [:hygaccess-plant/DomainGovernedArtifact])
-    (:primary-key :hygaccess-plant/entityId)
-    (:required [:hygaccess-plant/entityId :hygaccess-plant/targetConcentrationPpm :hygaccess-plant/feedRateLitersPerHour :hygaccess-plant/isAutomated :hygaccess-plant/lastExecutedAt])
-    (:invariant "targetConcentrationPpm >= 10.0 and targetConcentrationPpm <= 5000.0")
-    (:meaning "Guarantees output concentration stays within regulatory limits."))
-
-  (class :hygaccess-plant/CaeSimulationRun
-    (:extends [:kotoba/Resource])
-    (:implements [:hygaccess-plant/DomainGovernedArtifact])
-    (:primary-key :hygaccess-plant/entityId)
-    (:required [:hygaccess-plant/entityId :hygaccess-plant/solverContract :hygaccess-plant/meshCellCount :hygaccess-plant/convergenceResidual :hygaccess-plant/completedAt])
-    (:invariant "convergenceResidual < 1.0e-6")
-    (:meaning "Validates that CAE simulations converge to acceptable residuals."))
-
-  (class :hygaccess-plant/RenderFrame
-    (:extends [:kotoba/Resource])
-    (:implements [:hygaccess-plant/DomainGovernedArtifact])
-    (:primary-key :hygaccess-plant/entityId)
-    (:required [:hygaccess-plant/entityId :hygaccess-plant/frameIndex :hygaccess-plant/renderIrPayload :hygaccess-plant/isVerified :hygaccess-plant/capturedAt])
-    (:invariant "frameIndex >= 0 and frameIndex is strictly increasing within a simulationRun")
-    (:meaning "Ensures render frames are monotonically ordered."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :hygaccess-plant/HygieneAccessProduct
     (:extends [:kotoba/Resource])
-    (:implements [:hygaccess-plant/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hygaccess-plant/entityId)
-    (:required [:hygaccess-plant/entityId :hygaccess-plant/productCode :hygaccess-plant/activeIngredientPpm :hygaccess-plant/isCommercialized :hygaccess-plant/launchedAt])
-    (:invariant "isRefined implies cellType != 'tet' or boundaryFaceCount <= 1000000")
-    (:meaning "Prevents excessive mesh refinement that would exceed solver capacity."))
+    (:required [:hygaccess-plant/entityId :hygaccess-plant/productCode :hygaccess-plant/activeIngredient :hygaccess-plant/concentrationPercent :hygaccess-plant/isRegistered :hygaccess-plant/registrationTimestamp])
+    (:invariant "isRegistered must be true before any DilutionProcess can reference this product.")
+    (:meaning "Domain entity representing a registered hygiene/disinfectant active ingredient for water-scarce markets."))
+
+  (class :hygaccess-plant/MixingTank
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hygaccess-plant/entityId)
+    (:required [:hygaccess-plant/entityId :hygaccess-plant/tankCode :hygaccess-plant/capacityLiters :hygaccess-plant/meshElementCount :hygaccess-plant/isOperational :hygaccess-plant/commissionedAt])
+    (:invariant "isOperational must be true before any DilutionProcess can be initiated against this tank.")
+    (:meaning "Physical or virtual CFD domain entity for the sodium-hypochlorite dilution step."))
+
+  (class :hygaccess-plant/DilutionProcess
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hygaccess-plant/entityId)
+    (:required [:hygaccess-plant/entityId :hygaccess-plant/runCode :hygaccess-plant/targetConcentrationPercent :hygaccess-plant/inletFlowRateLitersPerMinute :hygaccess-plant/solverContract :hygaccess-plant/isCompleted :hygaccess-plant/startedAt])
+    (:invariant "completedAt must be null when isCompleted is false; completedAt must be non-null when isCompleted is true.")
+    (:meaning "Process record capturing dilution run parameters and lifecycle state."))
+
+  (class :hygaccess-plant/CaeSimulationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hygaccess-plant/entityId)
+    (:required [:hygaccess-plant/entityId :hygaccess-plant/simulationCode :hygaccess-plant/timeStepCount :hygaccess-plant/convergenceResidual :hygaccess-plant/isConverged :hygaccess-plant/submittedAt :hygaccess-plant/completedAt])
+    (:invariant "isConverged must be true before any RenderFrame can be produced from this simulation run.")
+    (:meaning "Finite-volume CFD simulation run dispatched through the kami-engine-cae-solver contract."))
+
+  (class :hygaccess-plant/RenderFrame
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hygaccess-plant/entityId)
+    (:required [:hygaccess-plant/entityId :hygaccess-plant/frameCode :hygaccess-plant/resolutionWidth :hygaccess-plant/resolutionHeight :hygaccess-plant/isVerified :hygaccess-plant/renderedAt])
+    (:invariant "isVerified must be true before the frame is eligible for product visualization display.")
+    (:meaning "EDN render-IR frame artifact conforming to kami.webgpu.ir shape for WebGPU visualization."))
 
   (class :hygaccess-plant/MeshTopology
     (:extends [:kotoba/Resource])
-    (:implements [:hygaccess-plant/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hygaccess-plant/entityId)
-    (:required [:hygaccess-plant/entityId :hygaccess-plant/cellType :hygaccess-plant/boundaryFaceCount :hygaccess-plant/isRefined :hygaccess-plant/generatedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The finite-volume mesh topology definition for a simulation domain."))
+    (:required [:hygaccess-plant/entityId :hygaccess-plant/topologyCode :hygaccess-plant/elementCount :hygaccess-plant/minCellVolume :hygaccess-plant/maxCellVolume :hygaccess-plant/isQualityValidated])
+    (:invariant "isQualityValidated must be true before this topology can be assigned to a MixingTank.")
+    (:meaning "Finite-volume mesh discretization definition for the nagare solver kernel."))
 
-  (relation :hygaccess-plant/tankContainsProcess
+  (relation :hygaccess-plant/tankDilutionProcess
     (:from :hygaccess-plant/MixingTank)
     (:to :hygaccess-plant/DilutionProcess)
     (:foreign-key :hygaccess-plant/entityId))
 
-  (relation :hygaccess-plant/processExecutedBySimulation
+  (relation :hygaccess-plant/dilutionProcessSimulationRun
     (:from :hygaccess-plant/DilutionProcess)
     (:to :hygaccess-plant/CaeSimulationRun)
     (:foreign-key :hygaccess-plant/entityId))
 
-  (relation :hygaccess-plant/simulationProducesFrame
+  (relation :hygaccess-plant/simulationRunRenderFrame
     (:from :hygaccess-plant/CaeSimulationRun)
     (:to :hygaccess-plant/RenderFrame)
     (:foreign-key :hygaccess-plant/entityId))
 
-  (relation :hygaccess-plant/productUsesProcess
+  (relation :hygaccess-plant/tankMeshTopology
+    (:from :hygaccess-plant/MixingTank)
+    (:to :hygaccess-plant/MeshTopology)
+    (:foreign-key :hygaccess-plant/entityId))
+
+  (relation :hygaccess-plant/productDilutionProcess
     (:from :hygaccess-plant/HygieneAccessProduct)
     (:to :hygaccess-plant/DilutionProcess)
     (:foreign-key :hygaccess-plant/entityId))
 
-  (relation :hygaccess-plant/simulationUsesMesh
-    (:from :hygaccess-plant/CaeSimulationRun)
-    (:to :hygaccess-plant/MeshTopology)
-    (:foreign-key :hygaccess-plant/entityId))
+  (cross-relation :hygaccess-plant/hygaccessPlantToRepositoryAnchor
+    (:from :hygaccess-plant/HygieneAccessProduct)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hygaccess-plant/repositoryAnchorId))
 
-  (action :hygaccess-plant/initiate-dilution-run
-    (:target :hygaccess-plant/DilutionProcess)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Trigger a new dilution process execution with specified feed parameters."))
-
-  (action :hygaccess-plant/submit-cae-simulation
-    (:target :hygaccess-plant/CaeSimulationRun)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Dispatch a CFD simulation through the cae.solver/solve contract."))
-
-  (action :hygaccess-plant/verify-render-frame
-    (:target :hygaccess-plant/RenderFrame)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Run WebGPU render verification on a captured render-IR frame."))
-
-  (action :hygaccess-plant/commission-mixing-tank
-    (:target :hygaccess-plant/MixingTank)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark a mixing tank as operational and record commissioning timestamp."))
+  (cross-relation :hygaccess-plant/hygaccessPlantToCanonicalParent
+    (:from :hygaccess-plant/HygieneAccessProduct)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hygaccess-plant/canonicalTargetId))
 
   (action :hygaccess-plant/register-hygiene-product
     (:target :hygaccess-plant/HygieneAccessProduct)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new water-purification-drops product variant in the portfolio."))
+    (:meaning "Registers a new hygiene/disinfectant active ingredient product into the ontology, setting isRegistered to true and recording the registration timestamp."))
+
+  (action :hygaccess-plant/initiate-dilution-run
+    (:target :hygaccess-plant/DilutionProcess)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and initiates a new dilution process record for a given mixing tank and hygiene access product, dispatching through the cae.solver/solve contract."))
+
+  (action :hygaccess-plant/submit-cae-simulation
+    (:target :hygaccess-plant/CaeSimulationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a finite-volume CFD simulation run to nagare's incompressible-NS + scalar-transport kernel for the specified dilution process."))
+
+  (action :hygaccess-plant/verify-render-frame
+    (:target :hygaccess-plant/RenderFrame)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the WebGPU render-IR browser smoke test against a render frame and updates the isVerified flag accordingly."))
+
+  (action :hygaccess-plant/commission-mixing-tank
+    (:target :hygaccess-plant/MixingTank)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a mixing tank to operational status, records the commissioning timestamp, and links it to its mesh topology."))
 
 )

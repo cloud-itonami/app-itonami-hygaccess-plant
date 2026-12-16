@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CaeSimulationRun } from './CaeSimulationRun.js';
+import type { MixingTank } from './MixingTank.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,33 @@ import type {
 
 export namespace MeshTopology {
   export type PropertyKeys =
-    | 'boundaryFaceCount'
-    | 'cellType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'elementCount'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'isRefined'
+    | 'isQualityValidated'
+    | 'maxCellVolume'
+    | 'minCellVolume'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'topologyCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly simulationRun: $SingleLinkAccessor<CaeSimulationRun>;
+    readonly tank: $SingleLinkAccessor<MixingTank>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundaryFaceCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly boundaryFaceCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CellType'
-     */
-    readonly cellType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +59,12 @@ export namespace MeshTopology {
     /**
      *   property status: active
      *
+     *   display name: 'ElementCount'
+     */
+    readonly elementCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -73,21 +77,45 @@ export namespace MeshTopology {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRefined'
+     *   display name: 'IsQualityValidated'
      */
-    readonly isRefined: $PropType['boolean'] | undefined;
+    readonly isQualityValidated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxCellVolume'
+     */
+    readonly maxCellVolume: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MinCellVolume'
+     */
+    readonly minCellVolume: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopologyCode'
+     */
+    readonly topologyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface MeshTopology extends $ObjectTypeDefinition {
     strictProps: MeshTopology.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshTopology';
-    description: 'The finite-volume mesh topology definition for a simulation domain.';
+    description: "A finite-volume mesh topology definition used to discretize the mixing-tank CFD domain for nagare's solver kernel.";
     displayName: 'Mesh Topology';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface MeshTopology extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      simulationRun: $ObjectMetadata.Link<CaeSimulationRun, false>;
+      tank: $ObjectMetadata.Link<MixingTank, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,9 @@ export interface MeshTopology extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoundaryFaceCount'
+       *   display name: 'CanonicalTargetId'
        */
-      boundaryFaceCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CellType'
-       */
-      cellType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +200,12 @@ export interface MeshTopology extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ElementCount'
+       */
+      elementCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -190,21 +218,45 @@ export interface MeshTopology extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRefined'
+       *   display name: 'IsQualityValidated'
        */
-      isRefined: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isQualityValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxCellVolume'
+       */
+      maxCellVolume: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MinCellVolume'
+       */
+      minCellVolume: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopologyCode'
+       */
+      topologyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

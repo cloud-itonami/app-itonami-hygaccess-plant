@@ -17,15 +17,19 @@ import type {
 
 export namespace RenderFrame {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameIndex'
+    | 'frameCode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'renderIrPayload'
+    | 'ontologyVerificationState'
+    | 'renderedAt'
+    | 'repositoryAnchorId'
+    | 'resolutionHeight'
+    | 'resolutionWidth'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +41,9 @@ export namespace RenderFrame {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +71,9 @@ export namespace RenderFrame {
     /**
      *   property status: active
      *
-     *   display name: 'FrameIndex'
+     *   display name: 'FrameCode'
      */
-    readonly frameIndex: $PropType['integer'] | undefined;
+    readonly frameCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +89,33 @@ export namespace RenderFrame {
     /**
      *   property status: active
      *
-     *   display name: 'RenderIrPayload'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renderIrPayload: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderedAt'
+     */
+    readonly renderedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionHeight'
+     */
+    readonly resolutionHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionWidth'
+     */
+    readonly resolutionWidth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface RenderFrame extends $ObjectTypeDefinition {
     strictProps: RenderFrame.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderFrame';
-    description: 'An EDN render-IR frame produced by the WebGPU visualization pipeline.';
+    description: 'An EDN render-IR frame artifact produced by the WebGPU visualization pipeline, conforming to kami.webgpu.ir shape.';
     displayName: 'Render Frame';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface RenderFrame extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       simulationRun: $ObjectMetadata.Link<CaeSimulationRun, false>;
@@ -154,9 +182,9 @@ export interface RenderFrame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +212,9 @@ export interface RenderFrame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameIndex'
+       *   display name: 'FrameCode'
        */
-      frameIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      frameCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +230,33 @@ export interface RenderFrame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RenderIrPayload'
+       *   display name: 'OntologyVerificationState'
        */
-      renderIrPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderedAt'
+       */
+      renderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionHeight'
+       */
+      resolutionHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionWidth'
+       */
+      resolutionWidth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

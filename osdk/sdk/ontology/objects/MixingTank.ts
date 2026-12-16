@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DilutionProcess } from './DilutionProcess.js';
+import type { MeshTopology } from './MeshTopology.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +18,8 @@ import type {
 
 export namespace MixingTank {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capacityLiters'
     | 'commissionedAt'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,16 +27,31 @@ export namespace MixingTank {
     | 'executionMode'
     | 'governanceStatus'
     | 'isOperational'
-    | 'materialGrade'
-    | 'tankVolumeLiters'
+    | 'meshElementCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tankCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processes: DilutionProcess.ObjectSet;
+    readonly dilutionProcesses: DilutionProcess.ObjectSet;
+    readonly meshTopologies: MeshTopology.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityLiters'
+     */
+    readonly capacityLiters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +97,27 @@ export namespace MixingTank {
     /**
      *   property status: active
      *
-     *   display name: 'MaterialGrade'
+     *   display name: 'MeshElementCount'
      */
-    readonly materialGrade: $PropType['string'] | undefined;
+    readonly meshElementCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TankVolumeLiters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly tankVolumeLiters: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TankCode'
+     */
+    readonly tankCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface MixingTank extends $ObjectTypeDefinition {
     strictProps: MixingTank.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MixingTank';
-    description: 'A finite-volume mixing tank vessel used in the sodium-hypochlorite dilution step.';
+    description: 'A physical or virtual mixing tank entity used in the sodium-hypochlorite dilution process, modeled as a finite-volume CFD domain.';
     displayName: 'Mixing Tank';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,31 @@ export interface MixingTank extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processes: $ObjectMetadata.Link<DilutionProcess, true>;
+      dilutionProcesses: $ObjectMetadata.Link<DilutionProcess, true>;
+      meshTopologies: $ObjectMetadata.Link<MeshTopology, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityLiters'
+       */
+      capacityLiters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +239,27 @@ export interface MixingTank extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaterialGrade'
+       *   display name: 'MeshElementCount'
        */
-      materialGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      meshElementCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TankVolumeLiters'
+       *   display name: 'OntologyVerificationState'
        */
-      tankVolumeLiters: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TankCode'
+       */
+      tankCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

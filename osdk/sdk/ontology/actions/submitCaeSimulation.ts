@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitCaeSimulation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -53,17 +59,41 @@ export namespace submitCaeSimulation {
       nullable: false;
       type: 'string';
     };
-    meshCellCount: {
-      displayName: 'MeshCellCount';
+    isConverged: {
+      displayName: 'IsConverged';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'boolean';
     };
-    solverContract: {
-      displayName: 'SolverContract';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    simulationCode: {
+      displayName: 'SimulationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    timeStepCount: {
+      displayName: 'TimeStepCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +110,11 @@ export namespace submitCaeSimulation {
   };
 
   /**
-   * Dispatch a CFD simulation through the cae.solver/solve contract.
+   * Submits a finite-volume CFD simulation run to nagare's incompressible-NS + scalar-transport kernel for the specified dilution process.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly convergenceResidual: ActionParam.PrimitiveType<'double'>;
@@ -97,9 +129,17 @@ export namespace submitCaeSimulation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly meshCellCount: ActionParam.PrimitiveType<'integer'>;
+    readonly isConverged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly solverContract: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly simulationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly timeStepCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace submitCaeSimulation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatch a CFD simulation through the cae.solver/solve contract.
+     * Submits a finite-volume CFD simulation run to nagare's incompressible-NS + scalar-transport kernel for the specified dilution process.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitCaeSimulation.Params,
@@ -124,12 +164,13 @@ export namespace submitCaeSimulation {
 }
 
 /**
- * Dispatch a CFD simulation through the cae.solver/solve contract.
+ * Submits a finite-volume CFD simulation run to nagare's incompressible-NS + scalar-transport kernel for the specified dilution process.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"double">} convergenceResidual
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
@@ -137,15 +178,19 @@ export namespace submitCaeSimulation {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} meshCellCount
- * @param {ActionParam.PrimitiveType<"string">} solverContract
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConverged]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} simulationCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} timeStepCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitCaeSimulation extends ActionDefinition<submitCaeSimulation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitCaeSimulation';
-    description: 'Dispatch a CFD simulation through the cae.solver/solve contract.';
+    description: "Submits a finite-volume CFD simulation run to nagare's incompressible-NS + scalar-transport kernel for the specified dilution process.";
     displayName: 'Submit CAE Simulation';
     modifiedEntities: {
       CaeSimulationRun: {

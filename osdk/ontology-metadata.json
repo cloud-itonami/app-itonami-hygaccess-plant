@@ -2,7 +2,7 @@
   "actionTypes": {
     "commission-mixing-tank": {
       "apiName": "commission-mixing-tank",
-      "description": "Mark a mixing tank as operational and record commissioning timestamp.",
+      "description": "Sets a mixing tank to operational status, records the commissioning timestamp, and links it to its mesh topology.",
       "displayName": "Commission Mixing Tank",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacityLiters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CapacityLiters",
+          "required": true,
+          "typeClasses": []
+        },
         "commissionedAt": {
           "dataType": {
             "type": "timestamp"
@@ -115,24 +133,42 @@
           },
           "description": "",
           "displayName": "IsOperational",
+          "required": false,
+          "typeClasses": []
+        },
+        "meshElementCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MeshElementCount",
           "required": true,
           "typeClasses": []
         },
-        "materialGrade": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MaterialGrade",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "tankVolumeLiters": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TankVolumeLiters",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tankCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TankCode",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "initiate-dilution-run": {
       "apiName": "initiate-dilution-run",
-      "description": "Trigger a new dilution process execution with specified feed parameters.",
+      "description": "Creates and initiates a new dilution process record for a given mixing tank and hygiene access product, dispatching through the cae.solver/solve contract.",
       "displayName": "Initiate Dilution Run",
       "operations": [
         {
@@ -169,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,15 +268,6 @@
             }
           }
         },
-        "feedRateLitersPerHour": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FeedRateLitersPerHour",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -267,30 +303,75 @@
             }
           }
         },
-        "isAutomated": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAutomated",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastExecutedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastExecutedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetConcentrationPpm": {
+        "inletFlowRateLitersPerMinute": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TargetConcentrationPpm",
+          "displayName": "InletFlowRateLitersPerMinute",
+          "required": true,
+          "typeClasses": []
+        },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "solverContract": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SolverContract",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConcentrationPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TargetConcentrationPercent",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +399,7 @@
     },
     "register-hygiene-product": {
       "apiName": "register-hygiene-product",
-      "description": "Register a new water-purification-drops product variant in the portfolio.",
+      "description": "Registers a new hygiene/disinfectant active ingredient product into the ontology, setting isRegistered to true and recording the registration timestamp.",
       "displayName": "Register Hygiene Product",
       "operations": [
         {
@@ -327,12 +408,30 @@
         }
       ],
       "parameters": {
-        "activeIngredientPpm": {
+        "activeIngredient": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActiveIngredient",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "concentrationPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ActiveIngredientPpm",
+          "displayName": "ConcentrationPercent",
           "required": true,
           "typeClasses": []
         },
@@ -425,21 +524,21 @@
             }
           }
         },
-        "isCommercialized": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCommercialized",
-          "required": true,
+          "displayName": "IsRegistered",
+          "required": false,
           "typeClasses": []
         },
-        "launchedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LaunchedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -450,6 +549,24 @@
           "description": "",
           "displayName": "ProductCode",
           "required": true,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +593,7 @@
     },
     "submit-cae-simulation": {
       "apiName": "submit-cae-simulation",
-      "description": "Dispatch a CFD simulation through the cae.solver/solve contract.",
+      "description": "Submits a finite-volume CFD simulation run to nagare's incompressible-NS + scalar-transport kernel for the specified dilution process.",
       "displayName": "Submit CAE Simulation",
       "operations": [
         {
@@ -485,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,21 +718,57 @@
             }
           }
         },
-        "meshCellCount": {
+        "isConverged": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "MeshCellCount",
-          "required": true,
+          "displayName": "IsConverged",
+          "required": false,
           "typeClasses": []
         },
-        "solverContract": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SolverContract",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "simulationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SimulationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "timeStepCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TimeStepCount",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +796,7 @@
     },
     "verify-render-frame": {
       "apiName": "verify-render-frame",
-      "description": "Run WebGPU render verification on a captured render-IR frame.",
+      "description": "Runs the WebGPU render-IR browser smoke test against a render frame and updates the isVerified flag accordingly.",
       "displayName": "Verify Render Frame",
       "operations": [
         {
@@ -643,12 +805,12 @@
         }
       ],
       "parameters": {
-        "capturedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CapturedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -706,12 +868,12 @@
             }
           }
         },
-        "frameIndex": {
+        "frameCode": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "FrameIndex",
+          "displayName": "FrameCode",
           "required": true,
           "typeClasses": []
         },
@@ -756,15 +918,51 @@
           },
           "description": "",
           "displayName": "IsVerified",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "renderIrPayload": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RenderIrPayload",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RenderedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionHeight": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResolutionHeight",
+          "required": true,
+          "typeClasses": []
+        },
+        "resolutionWidth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResolutionWidth",
           "required": true,
           "typeClasses": []
         },
@@ -793,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hygaccess-plant under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CaeSimulationRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,11 +1102,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "process",
+          "apiName": "dilutionProcess",
           "cardinality": "ONE",
-          "displayName": "process",
+          "displayName": "dilutionProcess",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DilutionProcess.process-executed-by-simulation.CaeSimulationRun",
+          "linkTypeRid": "ri.DilutionProcess.dilution-process-simulation-run.CaeSimulationRun",
           "objectTypeApiName": "DilutionProcess",
           "status": "ACTIVE"
         },
@@ -924,16 +1114,8 @@
           "apiName": "renderFrames",
           "cardinality": "MANY",
           "displayName": "renderFrames",
-          "linkTypeRid": "ri.CaeSimulationRun.simulation-produces-frame.RenderFrame",
+          "linkTypeRid": "ri.CaeSimulationRun.simulation-run-render-frame.RenderFrame",
           "objectTypeApiName": "RenderFrame",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "meshTopologies",
-          "cardinality": "MANY",
-          "displayName": "meshTopologies",
-          "linkTypeRid": "ri.CaeSimulationRun.simulation-uses-mesh.MeshTopology",
-          "objectTypeApiName": "MeshTopology",
           "status": "ACTIVE"
         }
       ],
@@ -941,7 +1123,7 @@
         "aliases": [],
         "apiName": "CaeSimulationRun",
         "datasources": [],
-        "description": "A single execution of the finite-volume CFD simulation via the nagare kernel.",
+        "description": "A finite-volume CFD simulation run record dispatched through nagare's incompressible-NS + scalar-transport kernel for the mixing-tank scenario.",
         "displayName": "CAE Simulation Run",
         "icon": {
           "color": "#2D72D2",
@@ -951,6 +1133,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CaeSimulationRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1035,24 +1229,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshCellCount": {
+          "isConverged": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "MeshCellCount",
-            "rid": "ri.CaeSimulationRun.meshCellCount",
+            "displayName": "IsConverged",
+            "rid": "ri.CaeSimulationRun.isConverged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "solverContract": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SolverContract",
-            "rid": "ri.CaeSimulationRun.solverContract",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CaeSimulationRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CaeSimulationRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SimulationCode",
+            "rid": "ri.CaeSimulationRun.simulationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.CaeSimulationRun.submittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "timeStepCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TimeStepCount",
+            "rid": "ri.CaeSimulationRun.timeStepCount",
             "status": {
               "type": "active"
             },
@@ -1093,7 +1335,7 @@
     "DilutionProcess": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1106,7 +1348,7 @@
           "cardinality": "ONE",
           "displayName": "tank",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MixingTank.tank-contains-process.DilutionProcess",
+          "linkTypeRid": "ri.MixingTank.tank-dilution-process.DilutionProcess",
           "objectTypeApiName": "MixingTank",
           "status": "ACTIVE"
         },
@@ -1114,7 +1356,7 @@
           "apiName": "simulationRuns",
           "cardinality": "MANY",
           "displayName": "simulationRuns",
-          "linkTypeRid": "ri.DilutionProcess.process-executed-by-simulation.CaeSimulationRun",
+          "linkTypeRid": "ri.DilutionProcess.dilution-process-simulation-run.CaeSimulationRun",
           "objectTypeApiName": "CaeSimulationRun",
           "status": "ACTIVE"
         },
@@ -1123,7 +1365,7 @@
           "cardinality": "ONE",
           "displayName": "product",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HygieneAccessProduct.product-uses-process.DilutionProcess",
+          "linkTypeRid": "ri.HygieneAccessProduct.product-dilution-process.DilutionProcess",
           "objectTypeApiName": "HygieneAccessProduct",
           "status": "ACTIVE"
         }
@@ -1132,7 +1374,7 @@
         "aliases": [],
         "apiName": "DilutionProcess",
         "datasources": [],
-        "description": "A defined process step that dilutes concentrated sodium hypochlorite to target concentration.",
+        "description": "A dilution run record capturing the parameters and outcome of a sodium-hypochlorite mixing step dispatched through the kami-engine-cae-solver contract.",
         "displayName": "Dilution Process",
         "icon": {
           "color": "#2D72D2",
@@ -1142,6 +1384,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DilutionProcess.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1190,18 +1444,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "feedRateLitersPerHour": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FeedRateLitersPerHour",
-            "rid": "ri.DilutionProcess.feedRateLitersPerHour",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1214,36 +1456,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAutomated": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAutomated",
-            "rid": "ri.DilutionProcess.isAutomated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastExecutedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastExecutedAt",
-            "rid": "ri.DilutionProcess.lastExecutedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetConcentrationPpm": {
+          "inletFlowRateLitersPerMinute": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TargetConcentrationPpm",
-            "rid": "ri.DilutionProcess.targetConcentrationPpm",
+            "displayName": "InletFlowRateLitersPerMinute",
+            "rid": "ri.DilutionProcess.inletFlowRateLitersPerMinute",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompleted",
+            "rid": "ri.DilutionProcess.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DilutionProcess.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DilutionProcess.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunCode",
+            "rid": "ri.DilutionProcess.runCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "solverContract": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SolverContract",
+            "rid": "ri.DilutionProcess.solverContract",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.DilutionProcess.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConcentrationPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TargetConcentrationPercent",
+            "rid": "ri.DilutionProcess.targetConcentrationPercent",
             "status": {
               "type": "active"
             },
@@ -1284,7 +1586,7 @@
     "HygieneAccessProduct": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1293,11 +1595,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "processes",
+          "apiName": "dilutionProcesses",
           "cardinality": "MANY",
-          "displayName": "processes",
-          "linkTypeRid": "ri.HygieneAccessProduct.product-uses-process.DilutionProcess",
+          "displayName": "dilutionProcesses",
+          "linkTypeRid": "ri.HygieneAccessProduct.product-dilution-process.DilutionProcess",
           "objectTypeApiName": "DilutionProcess",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hygaccess-plant-to-repository-anchor.HygieneAccessProduct",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hygaccess-plant-to-canonical-parent.HygieneAccessProduct",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1305,7 +1625,7 @@
         "aliases": [],
         "apiName": "HygieneAccessProduct",
         "datasources": [],
-        "description": "A water-purification-drops product variant in the hygiene-access portfolio.",
+        "description": "A registered hygiene/disinfectant active ingredient product (e.g. sodium hypochlorite, IPMP) intended for water-scarce or poor-sanitation-infrastructure markets.",
         "displayName": "Hygiene Access Product",
         "icon": {
           "color": "#2D72D2",
@@ -1315,12 +1635,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeIngredientPpm": {
+          "activeIngredient": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActiveIngredient",
+            "rid": "ri.HygieneAccessProduct.activeIngredient",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HygieneAccessProduct.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "concentrationPercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ActiveIngredientPpm",
-            "rid": "ri.HygieneAccessProduct.activeIngredientPpm",
+            "displayName": "ConcentrationPercent",
+            "rid": "ri.HygieneAccessProduct.concentrationPercent",
             "status": {
               "type": "active"
             },
@@ -1387,24 +1731,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCommercialized": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCommercialized",
-            "rid": "ri.HygieneAccessProduct.isCommercialized",
+            "displayName": "IsRegistered",
+            "rid": "ri.HygieneAccessProduct.isRegistered",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "launchedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LaunchedAt",
-            "rid": "ri.HygieneAccessProduct.launchedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HygieneAccessProduct.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1417,6 +1761,30 @@
             },
             "displayName": "ProductCode",
             "rid": "ri.HygieneAccessProduct.productCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.HygieneAccessProduct.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HygieneAccessProduct.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1457,7 +1825,7 @@
     "MeshTopology": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1466,12 +1834,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "simulationRun",
+          "apiName": "tank",
           "cardinality": "ONE",
-          "displayName": "simulationRun",
+          "displayName": "tank",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CaeSimulationRun.simulation-uses-mesh.MeshTopology",
-          "objectTypeApiName": "CaeSimulationRun",
+          "linkTypeRid": "ri.MixingTank.tank-mesh-topology.MeshTopology",
+          "objectTypeApiName": "MixingTank",
           "status": "ACTIVE"
         }
       ],
@@ -1479,7 +1847,7 @@
         "aliases": [],
         "apiName": "MeshTopology",
         "datasources": [],
-        "description": "The finite-volume mesh topology definition for a simulation domain.",
+        "description": "A finite-volume mesh topology definition used to discretize the mixing-tank CFD domain for nagare's solver kernel.",
         "displayName": "Mesh Topology",
         "icon": {
           "color": "#2D72D2",
@@ -1489,24 +1857,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boundaryFaceCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "BoundaryFaceCount",
-            "rid": "ri.MeshTopology.boundaryFaceCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cellType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellType",
-            "rid": "ri.MeshTopology.cellType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshTopology.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1537,6 +1893,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "elementCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ElementCount",
+            "rid": "ri.MeshTopology.elementCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1561,18 +1929,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.MeshTopology.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1585,12 +1941,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRefined": {
+          "isQualityValidated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRefined",
-            "rid": "ri.MeshTopology.isRefined",
+            "displayName": "IsQualityValidated",
+            "rid": "ri.MeshTopology.isQualityValidated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxCellVolume": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxCellVolume",
+            "rid": "ri.MeshTopology.maxCellVolume",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "minCellVolume": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MinCellVolume",
+            "rid": "ri.MeshTopology.minCellVolume",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshTopology.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshTopology.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topologyCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TopologyCode",
+            "rid": "ri.MeshTopology.topologyCode",
             "status": {
               "type": "active"
             },
@@ -1631,7 +2047,7 @@
     "MixingTank": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1640,11 +2056,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "processes",
+          "apiName": "dilutionProcesses",
           "cardinality": "MANY",
-          "displayName": "processes",
-          "linkTypeRid": "ri.MixingTank.tank-contains-process.DilutionProcess",
+          "displayName": "dilutionProcesses",
+          "linkTypeRid": "ri.MixingTank.tank-dilution-process.DilutionProcess",
           "objectTypeApiName": "DilutionProcess",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "meshTopologies",
+          "cardinality": "MANY",
+          "displayName": "meshTopologies",
+          "linkTypeRid": "ri.MixingTank.tank-mesh-topology.MeshTopology",
+          "objectTypeApiName": "MeshTopology",
           "status": "ACTIVE"
         }
       ],
@@ -1652,7 +2076,7 @@
         "aliases": [],
         "apiName": "MixingTank",
         "datasources": [],
-        "description": "A finite-volume mixing tank vessel used in the sodium-hypochlorite dilution step.",
+        "description": "A physical or virtual mixing tank entity used in the sodium-hypochlorite dilution process, modeled as a finite-volume CFD domain.",
         "displayName": "Mixing Tank",
         "icon": {
           "color": "#2D72D2",
@@ -1662,6 +2086,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MixingTank.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityLiters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapacityLiters",
+            "rid": "ri.MixingTank.capacityLiters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commissionedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1746,24 +2194,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "materialGrade": {
+          "meshElementCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "MaterialGrade",
-            "rid": "ri.MixingTank.materialGrade",
+            "displayName": "MeshElementCount",
+            "rid": "ri.MixingTank.meshElementCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tankVolumeLiters": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TankVolumeLiters",
-            "rid": "ri.MixingTank.tankVolumeLiters",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MixingTank.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MixingTank.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tankCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TankCode",
+            "rid": "ri.MixingTank.tankCode",
             "status": {
               "type": "active"
             },
@@ -1804,7 +2276,7 @@
     "RenderFrame": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1817,7 +2289,7 @@
           "cardinality": "ONE",
           "displayName": "simulationRun",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CaeSimulationRun.simulation-produces-frame.RenderFrame",
+          "linkTypeRid": "ri.CaeSimulationRun.simulation-run-render-frame.RenderFrame",
           "objectTypeApiName": "CaeSimulationRun",
           "status": "ACTIVE"
         }
@@ -1826,7 +2298,7 @@
         "aliases": [],
         "apiName": "RenderFrame",
         "datasources": [],
-        "description": "An EDN render-IR frame produced by the WebGPU visualization pipeline.",
+        "description": "An EDN render-IR frame artifact produced by the WebGPU visualization pipeline, conforming to kami.webgpu.ir shape.",
         "displayName": "Render Frame",
         "icon": {
           "color": "#2D72D2",
@@ -1836,12 +2308,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capturedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CapturedAt",
-            "rid": "ri.RenderFrame.capturedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderFrame.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1896,12 +2368,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameIndex": {
+          "frameCode": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "FrameIndex",
-            "rid": "ri.RenderFrame.frameIndex",
+            "displayName": "FrameCode",
+            "rid": "ri.RenderFrame.frameCode",
             "status": {
               "type": "active"
             },
@@ -1932,12 +2404,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderIrPayload": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RenderIrPayload",
-            "rid": "ri.RenderFrame.renderIrPayload",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderFrame.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RenderedAt",
+            "rid": "ri.RenderFrame.renderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderFrame.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionHeight",
+            "rid": "ri.RenderFrame.resolutionHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionWidth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionWidth",
+            "rid": "ri.RenderFrame.resolutionWidth",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2494,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hygaccessPlantGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hygaccessPlantGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hygaccess-plant-to-repository-anchor.HygieneAccessProduct",
+          "objectTypeApiName": "HygieneAccessProduct",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hygaccessPlantDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hygaccessPlantDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hygaccess-plant-to-canonical-parent.HygieneAccessProduct",
+          "objectTypeApiName": "HygieneAccessProduct",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHygaccessPlant",
-    "description": "Ontology for the sodium-hypochlorite dilution/mixing CFD simulation pipeline of the Hygiene Access water-purification-drops product visualization.",
+    "description": "Ontology for the sodium-hypochlorite dilution/mixing CFD simulation pipeline and hygiene-access product visualization artifacts in the kami-app-hygaccess-plant repository.",
     "displayName": "Hygiene Access Plant",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hygaccess-plant-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hygaccess-plant under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objMixingTank = defineObject({
-  apiName: "MixingTank",
-  displayName: "Mixing Tank",
-  pluralDisplayName: "Mixing Tanks",
-  description: "A finite-volume mixing tank vessel used in the sodium-hypochlorite dilution step.",
+export const objHygieneAccessProduct = defineObject({
+  apiName: "HygieneAccessProduct",
+  displayName: "Hygiene Access Product",
+  pluralDisplayName: "Hygiene Access Products",
+  description: "A registered hygiene/disinfectant active ingredient product (e.g. sodium hypochlorite, IPMP) intended for water-scarce or poor-sanitation-infrastructure markets.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    tankVolumeLiters: dbl(),
-    materialGrade: str(),
+    productCode: str(),
+    activeIngredient: str(),
+    concentrationPercent: dbl(),
+    isRegistered: bool(),
+    registrationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMixingTank = defineObject({
+  apiName: "MixingTank",
+  displayName: "Mixing Tank",
+  pluralDisplayName: "Mixing Tanks",
+  description: "A physical or virtual mixing tank entity used in the sodium-hypochlorite dilution process, modeled as a finite-volume CFD domain.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    tankCode: str(),
+    capacityLiters: dbl(),
+    meshElementCount: int(),
     isOperational: bool(),
     commissionedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +182,25 @@ export const objDilutionProcess = defineObject({
   apiName: "DilutionProcess",
   displayName: "Dilution Process",
   pluralDisplayName: "Dilution Processes",
-  description: "A defined process step that dilutes concentrated sodium hypochlorite to target concentration.",
+  description: "A dilution run record capturing the parameters and outcome of a sodium-hypochlorite mixing step dispatched through the kami-engine-cae-solver contract.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    targetConcentrationPpm: dbl(),
-    feedRateLitersPerHour: dbl(),
-    isAutomated: bool(),
-    lastExecutedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    runCode: str(),
+    targetConcentrationPercent: dbl(),
+    inletFlowRateLitersPerMinute: dbl(),
+    solverContract: str(),
+    isCompleted: bool(),
+    startedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,20 +210,25 @@ export const objCaeSimulationRun = defineObject({
   apiName: "CaeSimulationRun",
   displayName: "CAE Simulation Run",
   pluralDisplayName: "CAE Simulation Runs",
-  description: "A single execution of the finite-volume CFD simulation via the nagare kernel.",
+  description: "A finite-volume CFD simulation run record dispatched through nagare's incompressible-NS + scalar-transport kernel for the mixing-tank scenario.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    solverContract: str(),
-    meshCellCount: int(),
+    simulationCode: str(),
+    timeStepCount: int(),
     convergenceResidual: dbl(),
+    isConverged: bool(),
+    submittedAt: ts(),
     completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,43 +238,24 @@ export const objRenderFrame = defineObject({
   apiName: "RenderFrame",
   displayName: "Render Frame",
   pluralDisplayName: "Render Frames",
-  description: "An EDN render-IR frame produced by the WebGPU visualization pipeline.",
+  description: "An EDN render-IR frame artifact produced by the WebGPU visualization pipeline, conforming to kami.webgpu.ir shape.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    frameIndex: int(),
-    renderIrPayload: str(),
+    frameCode: str(),
+    resolutionWidth: int(),
+    resolutionHeight: int(),
     isVerified: bool(),
-    capturedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHygieneAccessProduct = defineObject({
-  apiName: "HygieneAccessProduct",
-  displayName: "Hygiene Access Product",
-  pluralDisplayName: "Hygiene Access Products",
-  description: "A water-purification-drops product variant in the hygiene-access portfolio.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    productCode: str(),
-    activeIngredientPpm: dbl(),
-    isCommercialized: bool(),
-    launchedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    renderedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,33 +265,37 @@ export const objMeshTopology = defineObject({
   apiName: "MeshTopology",
   displayName: "Mesh Topology",
   pluralDisplayName: "Mesh Topologys",
-  description: "The finite-volume mesh topology definition for a simulation domain.",
+  description: "A finite-volume mesh topology definition used to discretize the mixing-tank CFD domain for nagare's solver kernel.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    cellType: str(),
-    boundaryFaceCount: int(),
-    isRefined: bool(),
-    generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    topologyCode: str(),
+    elementCount: int(),
+    minCellVolume: dbl(),
+    maxCellVolume: dbl(),
+    isQualityValidated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkTankContainsProcess = defineLink({
-  apiName: "tankContainsProcess",
+export const linkTankDilutionProcess = defineLink({
+  apiName: "tankDilutionProcess",
   one: {
     object: objMixingTank,
     metadata: {
-      apiName: "processes",
-      displayName: "processes",
-      pluralDisplayName: "processes",
+      apiName: "dilutionProcesses",
+      displayName: "dilutionProcesses",
+      pluralDisplayName: "dilutionProcesses",
       visibility: "NORMAL",
     },
   },
@@ -241,8 +311,8 @@ export const linkTankContainsProcess = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcessExecutedBySimulation = defineLink({
-  apiName: "processExecutedBySimulation",
+export const linkDilutionProcessSimulationRun = defineLink({
+  apiName: "dilutionProcessSimulationRun",
   one: {
     object: objDilutionProcess,
     metadata: {
@@ -255,17 +325,17 @@ export const linkProcessExecutedBySimulation = defineLink({
   toMany: {
     object: objCaeSimulationRun,
     metadata: {
-      apiName: "process",
-      displayName: "process",
-      pluralDisplayName: "process",
+      apiName: "dilutionProcess",
+      displayName: "dilutionProcess",
+      pluralDisplayName: "dilutionProcess",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSimulationProducesFrame = defineLink({
-  apiName: "simulationProducesFrame",
+export const linkSimulationRunRenderFrame = defineLink({
+  apiName: "simulationRunRenderFrame",
   one: {
     object: objCaeSimulationRun,
     metadata: {
@@ -287,14 +357,37 @@ export const linkSimulationProducesFrame = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProductUsesProcess = defineLink({
-  apiName: "productUsesProcess",
+export const linkTankMeshTopology = defineLink({
+  apiName: "tankMeshTopology",
+  one: {
+    object: objMixingTank,
+    metadata: {
+      apiName: "meshTopologies",
+      displayName: "meshTopologies",
+      pluralDisplayName: "meshTopologies",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMeshTopology,
+    metadata: {
+      apiName: "tank",
+      displayName: "tank",
+      pluralDisplayName: "tank",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProductDilutionProcess = defineLink({
+  apiName: "productDilutionProcess",
   one: {
     object: objHygieneAccessProduct,
     metadata: {
-      apiName: "processes",
-      displayName: "processes",
-      pluralDisplayName: "processes",
+      apiName: "dilutionProcesses",
+      displayName: "dilutionProcesses",
+      pluralDisplayName: "dilutionProcesses",
       visibility: "NORMAL",
     },
   },
@@ -310,40 +403,82 @@ export const linkProductUsesProcess = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSimulationUsesMesh = defineLink({
-  apiName: "simulationUsesMesh",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hygaccessPlantToRepositoryAnchor",
   one: {
-    object: objCaeSimulationRun,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "meshTopologies",
-      displayName: "meshTopologies",
-      pluralDisplayName: "meshTopologies",
+      apiName: "hygaccessPlantGovernedRecords",
+      displayName: "hygaccessPlantGovernedRecords",
+      pluralDisplayName: "hygaccessPlantGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMeshTopology,
+    object: objHygieneAccessProduct,
     metadata: {
-      apiName: "simulationRun",
-      displayName: "simulationRun",
-      pluralDisplayName: "simulationRun",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hygaccessPlantToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hygaccessPlantDomainItems",
+      displayName: "hygaccessPlantDomainItems",
+      pluralDisplayName: "hygaccessPlantDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHygieneAccessProduct,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterHygieneProduct = defineCreateObjectAction({
+  objectType: objHygieneAccessProduct,
+  apiName: "register-hygiene-product",
+  displayName: "Register Hygiene Product",
+  description: "Registers a new hygiene/disinfectant active ingredient product into the ontology, setting isRegistered to true and recording the registration timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    productCode: reqStr(),
+    activeIngredient: reqStr(),
+    concentrationPercent: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionInitiateDilutionRun = defineCreateObjectAction({
   objectType: objDilutionProcess,
   apiName: "initiate-dilution-run",
   displayName: "Initiate Dilution Run",
-  description: "Trigger a new dilution process execution with specified feed parameters.",
+  description: "Creates and initiates a new dilution process record for a given mixing tank and hygiene access product, dispatching through the cae.solver/solve contract.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    targetConcentrationPpm: reqDbl(),
-    feedRateLitersPerHour: reqDbl(),
-    isAutomated: reqBool(),
+    runCode: reqStr(),
+    targetConcentrationPercent: reqDbl(),
+    inletFlowRateLitersPerMinute: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,12 +491,12 @@ export const actionSubmitCaeSimulation = defineCreateObjectAction({
   objectType: objCaeSimulationRun,
   apiName: "submit-cae-simulation",
   displayName: "Submit CAE Simulation",
-  description: "Dispatch a CFD simulation through the cae.solver/solve contract.",
+  description: "Submits a finite-volume CFD simulation run to nagare's incompressible-NS + scalar-transport kernel for the specified dilution process.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    solverContract: reqStr(),
-    meshCellCount: reqInt(),
+    simulationCode: reqStr(),
+    timeStepCount: reqInt(),
     convergenceResidual: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -375,13 +510,13 @@ export const actionVerifyRenderFrame = defineCreateObjectAction({
   objectType: objRenderFrame,
   apiName: "verify-render-frame",
   displayName: "Verify Render Frame",
-  description: "Run WebGPU render verification on a captured render-IR frame.",
+  description: "Runs the WebGPU render-IR browser smoke test against a render frame and updates the isVerified flag accordingly.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    frameIndex: reqInt(),
-    renderIrPayload: reqStr(),
-    isVerified: reqBool(),
+    frameCode: reqStr(),
+    resolutionWidth: reqInt(),
+    resolutionHeight: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,32 +529,13 @@ export const actionCommissionMixingTank = defineCreateObjectAction({
   objectType: objMixingTank,
   apiName: "commission-mixing-tank",
   displayName: "Commission Mixing Tank",
-  description: "Mark a mixing tank as operational and record commissioning timestamp.",
+  description: "Sets a mixing tank to operational status, records the commissioning timestamp, and links it to its mesh topology.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    tankVolumeLiters: reqDbl(),
-    materialGrade: reqStr(),
-    isOperational: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterHygieneProduct = defineCreateObjectAction({
-  objectType: objHygieneAccessProduct,
-  apiName: "register-hygiene-product",
-  displayName: "Register Hygiene Product",
-  description: "Register a new water-purification-drops product variant in the portfolio.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    productCode: reqStr(),
-    activeIngredientPpm: reqDbl(),
-    isCommercialized: reqBool(),
+    tankCode: reqStr(),
+    capacityLiters: reqDbl(),
+    meshElementCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

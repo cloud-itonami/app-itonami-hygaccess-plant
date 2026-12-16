@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyRenderFrame {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedAt: {
-      displayName: 'CapturedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,11 +41,11 @@ export namespace verifyRenderFrame {
       nullable: false;
       type: 'string';
     };
-    frameIndex: {
-      displayName: 'FrameIndex';
+    frameCode: {
+      displayName: 'FrameCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -56,14 +56,38 @@ export namespace verifyRenderFrame {
     isVerified: {
       displayName: 'IsVerified';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    renderIrPayload: {
-      displayName: 'RenderIrPayload';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    renderedAt: {
+      displayName: 'RenderedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolutionHeight: {
+      displayName: 'ResolutionHeight';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
+    };
+    resolutionWidth: {
+      displayName: 'ResolutionWidth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,10 @@ export namespace verifyRenderFrame {
   };
 
   /**
-   * Run WebGPU render verification on a captured render-IR frame.
+   * Runs the WebGPU render-IR browser smoke test against a render frame and updates the isVerified flag accordingly.
    */
   export interface Params {
-    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,13 +117,21 @@ export namespace verifyRenderFrame {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frameIndex: ActionParam.PrimitiveType<'integer'>;
+    readonly frameCode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly renderIrPayload: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly renderedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionHeight: ActionParam.PrimitiveType<'integer'>;
+
+    readonly resolutionWidth: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace verifyRenderFrame {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run WebGPU render verification on a captured render-IR frame.
+     * Runs the WebGPU render-IR browser smoke test against a render frame and updates the isVerified flag accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyRenderFrame.Params,
@@ -124,28 +156,32 @@ export namespace verifyRenderFrame {
 }
 
 /**
- * Run WebGPU render verification on a captured render-IR frame.
+ * Runs the WebGPU render-IR browser smoke test against a render frame and updates the isVerified flag accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} frameIndex
+ * @param {ActionParam.PrimitiveType<"string">} frameCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isVerified
- * @param {ActionParam.PrimitiveType<"string">} renderIrPayload
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [renderedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} resolutionHeight
+ * @param {ActionParam.PrimitiveType<"integer">} resolutionWidth
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyRenderFrame extends ActionDefinition<verifyRenderFrame.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyRenderFrame';
-    description: 'Run WebGPU render verification on a captured render-IR frame.';
+    description: 'Runs the WebGPU render-IR browser smoke test against a render frame and updates the isVerified flag accordingly.';
     displayName: 'Verify Render Frame';
     modifiedEntities: {
       RenderFrame: {
